@@ -48,6 +48,22 @@ tectonic main.tex
 
 The [paper build guide](paper/README.md) gives the reproducible timestamp, the command for a cached build, and the source layout.
 
-## Review status
+## AI use and review status
 
-AI agents carried out the mathematical proof, the Lean formalization, and the preparation and revision of the manuscript during a human-directed research investigation. Other AI agents reviewed the proof internally, and Lean checked the formal development. Independent external peer review has yet to take place. Authorship and licensing terms for this project remain to be decided before public release.
+The mathematical proof, its formalization in Lean 4, and the accompanying manuscript were developed using a multi-agent AI system.
+
+The formal proof has been verified in Lean 4. Independent external peer review has yet to take place. Independent peer review is welcome.
+
+## Citation
+
+Please cite this work by its title and repository URL.
+
+> Bounding the Tangle Crossing Number by Nonplanar Induced Quartets (2026).\
+> <https://github.com/KONST3F/tanglegram-crossing-bound>
+
+## License
+
+- Manuscript and documentation, including the LaTeX sources and figures, are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- The Lean formalization and supporting code are licensed under [Apache 2.0](LICENSES/Apache-2.0.txt).
+
+See the [license scope and third-party notices](LICENSE.md) for the applicable files and upstream terms.

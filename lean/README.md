@@ -44,6 +44,8 @@ If the precompiled cache is unavailable, `python -B verify.py` can still build f
 
 For an existing Lake Mathlib cache, supply `--packages PATH`, the directory containing `mathlib` and its sibling packages, and optionally `--lean PATH`. The script checks that all proof modules are listed, checks that the export matches the model, builds the modules, and checks examples by kernel reduction. The audit checks the transitive axiom dependencies of the project's theorems and definitions against `propext`, `Classical.choice`, and `Quot.sound`. [Verification](Tanglegrams/Verification.lean)
 
-## Software terms
+## Citation and license
 
-Licensing terms for the proof sources and accompanying manuscript have yet to be set. Mathlib is an external dependency under Apache 2.0. [Mathlib license](https://raw.githubusercontent.com/leanprover-community/mathlib4/v4.35.0/LICENSE)
+For the title and repository URL to cite, see the [project citation](../README.md#citation).
+
+The Lean formalization, standalone statement template, and supporting code and configuration are licensed under [Apache 2.0](../LICENSES/Apache-2.0.txt). The project documentation is licensed under [CC BY 4.0](../LICENSES/CC-BY-4.0.txt). Mathlib is an external dependency under its [own Apache 2.0 license](https://raw.githubusercontent.com/leanprover-community/mathlib4/v4.35.0/LICENSE). See the [license scope and third-party notices](../LICENSE.md).
