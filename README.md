@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](paper/main.pdf) · [Main theorems in Lean](lean/Tanglegrams/TargetProof.lean) · [Paper-to-Lean concordance](paper/LEAN-CORRESPONDENCE.md)
 
-A tanglegram pairs the leaves of two rooted binary trees. In a layout, the two trees are drawn without crossings on opposite sides of a strip, and the matching edges run across the strip. The tangle crossing number $\operatorname{crt}(T)$ is the minimum number of crossing pairs of matching edges over all layouts.
+A tanglegram pairs the leaves of two rooted binary trees. In a layout, the two trees are drawn without crossings on opposite sides of a strip, and the matching edges run across the strip. The tangle crossing number $\mathrm{crt}(T)$ is the minimum number of crossing pairs of matching edges over all layouts.
 
 In [§1 of their paper](https://arxiv.org/html/2505.00163v1#S1), Éva Czabarka, Alec Helm, and László A. Székely ask whether this minimum can be bounded by a function of the number of four-leaf restrictions that are nonplanar, independently of the size of the tanglegram. They prove that the crossing number is exactly one when there is exactly one such restriction.
 
@@ -11,7 +11,7 @@ In [§1 of their paper](https://arxiv.org/html/2505.00163v1#S1), Éva Czabarka, 
 Let $k$ be the number of nonplanar induced quartets and $d$ the number of distinct matching labels in their union. A matching label is *clean* if it belongs to none of these quartets. The structural theorem gives **a single layout in which every clean label is protected from crossings**. Each crossing pair in that layout uses two of the $d$ remaining labels. Since $d\leq 4k$, this gives
 
 $$
-\operatorname{crt}(T) \leq \binom{d}{2} \leq \binom{4k}{2}.
+\mathrm{crt}(T) \leq \binom{d}{2} \leq \binom{4k}{2}.
 $$
 
 The article proves the structural theorem directly. The Lean development models leaf orders by choices at the forks and crossings by inversions between the two orders. The concordance explains the relation between the two proofs, including the use of absolute gap indices in the formal assembly.
