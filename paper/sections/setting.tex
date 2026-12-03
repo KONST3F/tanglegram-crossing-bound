@@ -1,0 +1,309 @@
+\section{Introduction and results}\label{sec:introduction}
+
+A binary tanglegram pairs the leaves of two rooted full binary trees by
+a perfect matching. In a layout, the two leaf orders are realized on
+parallel lines with the trees drawn as plane straight-line trees outside
+the strip. Each nonroot vertex is closer to its tree's leaf line
+than its parent. The matching edges are straight segments
+inside the strip. This is the plane-drawing convention of
+\cite[Definition~2]{CzabarkaHelmSzekely}. The tangle crossing number is the
+minimum number of crossing pairs of matching edges over all layouts.
+The tanglegram Kuratowski theorem states that a nonplanar tanglegram
+contains a nonplanar induced subtanglegram on four matched pairs
+\cite{CzabarkaSzekelyWagner}.
+
+Czabarka, Helm and Sz\'ekely ask in \cite[Section~1]{CzabarkaHelmSzekely}
+whether, for each fixed \(k\), the tangle crossing numbers of all
+tanglegrams with exactly \(k\) cross-responsible sets are bounded.
+A cross-responsible set is a set of four matched pairs inducing one of
+the two nonplanar quartet types. Their Theorem~2 gives the exact answer
+\(\crt(T)=1\) when there is exactly one such set. The result below gives
+a single bound for arbitrary \(k\).
+
+Give each matching edge a distinct label, and use that label at both
+of its endpoints. Write \(X\) for the nonempty label set and \(T=(L,R)\)
+for the pair of trees. For nonempty \(S\subseteq X\), the restriction
+\(T|S\) retains the leaves in \(S\) on each side and suppresses vertices
+with only one retained child, including the root if necessary. We use
+the empty order for a restriction to the empty set. Let
+\[
+\mathcal{B}(T)=\{S\subseteq X:\ |S|=4,\ T|S\text{ is nonplanar}\},
+\qquad
+W(T)=\bigcup_{S\in\mathcal{B}(T)}S .
+\]
+Call the labels in \(X\setminus W(T)\) \emph{clean}. Figure~\ref{fig:quartets}
+shows the two quartet types and an example with one clean label.
+
+\begin{theorem}[Simultaneous protection]\label{thm:protection}
+Every binary tanglegram admits a layout in which no matching edge
+with a clean label participates in a crossing.
+\end{theorem}
+
+\begin{corollary}[Quantitative bound]\label{cor:bound}
+For \(k=|\mathcal{B}(T)|\) and \(d=|W(T)|\),
+\[
+                  \crt(T)\leq \binom d2\leq \binom{4k}{2}.
+\]
+In particular, \(k\mapsto\binom{4k}{2}\) bounds the tangle crossing
+number independently of the size of the tanglegram.
+\end{corollary}
+
+\begin{proof}[Deduction from Theorem~\ref{thm:protection}]
+Each crossing in the asserted layout uses an unordered pair of
+distinct labels from \(W(T)\). Two straight matching edges can cross
+at most once, so the layout has at most \(\binom d2\) crossings.
+The union of \(k\) four-element sets has cardinality at most \(4k\).
+\end{proof}
+
+When \(k=0\) the bound gives planarity. When \(k=1\) it gives at most
+six crossings, and the exact value remains the one given by
+\cite[Theorem~2]{CzabarkaHelmSzekely}. The structural theorem
+is an existence result for a protecting layout. Its conclusion
+concerns membership in \(W(T)\) for each crossing label individually.
+Optimality of the layout and joint membership of each crossing pair
+in a single nonplanar quartet are stronger requirements.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/quartets}
+  \caption{The two nonplanar quartet types and a five-label example.
+  In the example \(u\) is clean and \(\{a,b,c,d\}\) is the only
+  nonplanar quartet. In each drawing the bold matching edges are
+  the two edges that cross.}
+  \label{fig:quartets}
+\end{figure}
+
+\subsection{Related results and drawing models}\label{sec:related}
+
+In the ordinary graph setting, Czabarka, Helm and T\'oth
+\cite[Theorem~2]{CzabarkaHelmToth} prove that a finite loopless
+graph, allowing parallel edges, with at most
+\(r\) distinct subgraphs that are subdivisions of \(K_5\) or
+\(K_{3,3}\) has a drawing with at most \(\binom{3r+7}{2}\)
+crossings. Their Lemma~3 gives the corresponding protection statement
+for ordinary graph drawings. A universal crossing bound for a fixed
+subdivision count can be realized by a drawing in which every crossed
+edge belongs to the union of the subdivisions. Theorem~1 in that paper
+gives the sharper bound \(r\) for \(r\leq 2\). The protection statement
+parallels the
+structural conclusion of Theorem~\ref{thm:protection}. Here the
+obstructions are induced restrictions of the matching, and the drawing
+must respect the two leaf lines and the orders of the trees.
+
+The associated graph \(T^*\) joins the roots of the two trees by an
+edge in the convention of \cite[Section~1]{CzabarkaHelmSzekely}.
+The tanglegram and \(T^*\) are planar at the same time. For positive
+crossing numbers, Figure~3 of that paper separates the two counting
+and drawing problems. Their family \(T_1\) has one cross-responsible
+set and exhibits \(m+1\) subdivisions of \(K_{3,3}\) in \(T_1^*\).
+Their other family \(T_2\) has tangle crossing number \(m^2\), although
+the rectilinear crossing number of \(T_2^*\) is one. Consequently a
+bound in terms of the number of graph subdivisions controls a
+different obstruction count, and even a rectilinear drawing of
+\(T^*\) with few crossings can give little information about
+\(\crt(T)\).
+
+A tanglegram is \(r\)-crossing-critical if its tangle crossing
+number is at least \(r\) and every proper induced subtanglegram
+has crossing number below \(r\). The exact result for \(k=1\)
+has the equivalent form that each \(2\)-crossing-critical tanglegram
+contains at least two cross-responsible sets
+\cite[Theorem~2]{CzabarkaHelmSzekely}. Reporting on joint work with
+Czabarka and Helm, Sz\'ekely has announced that every
+\(2\)-crossing-critical tanglegram has at most eight matched pairs
+\cite{CriticalAnnouncement}.
+Such a size bound concerns minimal obstructions at a fixed crossing
+threshold. Corollary~\ref{cor:bound} controls the crossing number of
+arbitrary tanglegrams at a fixed quartet count.
+
+The work of Ralaivaosaona, Ravelomanana and Wagner
+\cite[Proposition~5]{RalaivaosaonaRavelomananaWagner} establishes
+reversal uniqueness for irreducible planar tanglegrams. Liu
+\cite[Section~3]{Liu} describes how paired flips at matching clusters
+generate the planar layouts. Restricting to the flips at essential
+leaf-matched pairs gives a hypercube \cite[Theorem~1.1]{LiuFlipGraph}.
+Our proof uses the shared clusters to organize a
+planar layout on the protected restriction. It then imposes the
+additional conditions needed to extend that layout over the remaining
+matching edges. The attachment edges are related to the scars of
+\cite[Definition~7]{CzabarkaHelmSzekely}. Grouping the hanging
+subtrees by matching edges is what lets us impose a common gap
+on all attachments in a component.
+
+Liu's multiple-edge insertion problem \cite[Section~5]{Liu}
+minimizes the total crossings of a layout subject to an induced
+restriction remaining planar. A retained edge may still cross
+an inserted edge in such a layout. Theorem~\ref{thm:protection}
+chooses the clean labels as the retained set and protects each of
+them from both retained and inserted edges. This gives a bound
+for that choice of retained set, without asserting optimality
+for the insertion objective.
+
+\subsection{Proof strategy}\label{sec:strategy}
+
+Protect a set of clean labels and consider the remaining leaves in
+maximal subtrees hanging off the protected trees. Each such subtree
+can be placed in either of two gaps of a protected leaf order. Two
+subtrees containing opposite ends of a matching edge must use the
+same gap. Thus the subtrees in each component of the matching
+incidence graph require one common gap.
+
+The difficulty is to choose a single protected order which works for
+every component. Shared splits give a tree \(Q\) in which the independent
+choices are local reflections. Projecting to one terminal in each
+branch at a vertex of \(Q\) makes a local obstruction visible. It
+forces the positions for each component to lie along a path. Adjacent
+vertices on such a path must send the chosen gap along the same side
+of their common edge, which imposes a parity equation. The only possible
+inconsistency is two opposite equations on one edge. To exclude it,
+we keep four protected terminals and then stop protecting one of them
+while retaining it as a matching label. Its matching edge joins the two
+components in a projection in which a component cannot meet all three
+branches. After this exclusion, the orientations can be chosen along
+\(Q\), and the corresponding gaps give a layout of the original pair.
+
+\section{Orders, restrictions, and rerooting}\label{sec:setting}
+
+\subsection{The order model}
+
+The leaf set of a descendant subtree is a \emph{cluster}. We include
+the singleton leaf clusters and the full cluster at the root. A
+proper cluster is one other than the full cluster. For a nonempty
+set \(U\) of protected labels, the two rooted \emph{protected trees}
+are the trees of \(T|U\).
+
+At each internal vertex of a rooted binary tree we may order the two
+children in either way. Reading the leaves of the resulting ordered
+tree gives an \emph{admissible order}. Equivalently, every descendant
+leaf set is an interval. Indeed, once the two child leaf sets are
+intervals, they must occur as two consecutive blocks, and the assertion
+follows recursively inside each block. This interval characterization
+is also the characterization of leaf orders of plane drawings
+\cite[Lemma~3]{CzabarkaHelmSzekely}. To see necessity, consider the path
+between the first and last descendant leaves of an internal vertex
+\(v\). This path and the intervening segment of the leaf line enclose
+a region no farther from that line than \(v\). If a leaf outside
+the descendant set were strictly between those leaves, its path
+towards the root would enter this region from the leaf line
+and leave it before reaching the root. It would have to meet the
+path between the two descendant leaves, which it cannot do in a
+plane drawing, since it is in a different branch until it reaches
+a strict ancestor of \(v\).
+
+To realize a chosen order, give the
+leaves successively increasing heights on the leaf line. For each
+internal vertex place its height between the intervals of its two
+children. Set its horizontal distance outward from the leaf line
+equal to the height of its subtree, measured in edges along a longest
+downward path. The edges to its two children leave on opposite sides
+of the boundary separating their height intervals. Each child drawing
+stays within its own interval, and the interior of the edge into
+it lies farther out than that drawing. Induction therefore gives a plane straight-line
+drawing with the requested leaf order. The convention in
+\cite[Definition~1]{CzabarkaHelmSzekely} adds a degree-one root
+terminal at the outer end of a stem edge. Adding that edge outward
+at our root, or removing it to recover our convention, leaves the
+leaf orders and crossing count unchanged. In a one-leaf tree this
+edge simply joins the sole matching leaf to the outer root.
+
+Read both parallel lines in the same direction. Two matching edges
+cross precisely when their labels occur in opposite orders on the two
+sides. Equation~(1) of \cite{CzabarkaHelmSzekely} reads the two leaf
+lines in opposite directions. Reversing one of their orders converts
+that formula to the inversion count used here. Thus equal admissible
+orders characterize planarity. For a restriction, the admissible
+orders are precisely the restrictions of
+admissible orders of the full tree. This follows by induction from the
+two child blocks. If both retained blocks are nonempty, use the order
+of the blocks in the restriction and extend within each child. If only
+one block is nonempty, extend its order and choose either position for
+the other child. If both are empty, any order works. This also shows that
+successive restrictions compose.
+
+We use the tanglegram Kuratowski theorem in the following form
+\cite[Theorem~4 of the preprint]{CzabarkaSzekelyWagner}: a pair has a common admissible order
+if and only if every four-label restriction has a common admissible
+order. Use \(\mathcal{K}_1,\mathcal{K}_2\) for the types in
+\cite[Figure~1 and Theorem~1]{CzabarkaHelmSzekely}. For each
+four-element \(S\subseteq X\) this gives the equivalence
+\[
+ S\in\mathcal{B}(T)
+ \quad\Longleftrightarrow\quad
+ T|S\cong\mathcal{K}_1 \ \text{or}\ T|S\cong\mathcal{K}_2,
+\]
+where isomorphism respects the rooted trees and their matching.
+Thus, under our labeling of matching edges, \(\mathcal{B}(T)\)
+is precisely the collection \(\mathbb X_{\mathcal T}\) of
+cross-responsible sets in \cite[Definition~13]{CzabarkaHelmSzekely}.
+For a tanglegram on one, two or three labels the four-label condition
+is vacuous and every such tanglegram is planar.
+
+\subsection{A protected anchor}
+
+Let \(U\subseteq X\setminus W(T)\) be the labels to be protected.
+Write \(D=X\setminus U\). Add a new leaf with label \(0\) to the root
+of each tree, with \(0\notin X\), and then view both trees as unrooted. Their terminal set
+is \(X\cup\{0\}\). An internal vertex has degree three, and in the
+one-leaf case the augmented tree is a single edge. Set
+\(Z=U\cup\{0\}\).
+
+A cyclic order of the terminals is \emph{admissible} if it is the leaf
+order along the boundary of a plane embedding. In an unrooted tree,
+restriction to a nonempty terminal set means taking the minimal
+connecting subtree and suppressing degree-two vertices. An admissible
+cyclic order restricts to the cyclic order of the restricted embedding.
+Conversely, an embedding of the restricted tree extends: at a
+branching vertex of its span retain the specified cyclic order of
+the three incident directions, and at every other vertex choose a
+cyclic order freely subject to that choice. A tree with these local
+cyclic orders has a plane embedding, as is seen by successively
+attaching subtrees in their prescribed order. Suppressing a degree-two
+vertex preserves the boundary leaf sequence. This proves that pruning
+and restricting admissible cyclic orders give the same possible orders.
+
+Cutting an admissible cyclic order at a terminal \(b\) and deleting
+\(b\) gives an admissible linear order of the tree rooted at the
+neighbor of \(b\), with the edge and leaf \(b\) removed. The order
+of the children at a vertex is obtained by reading its incident edges
+cyclically starting from the incoming edge towards \(b\). Conversely,
+the child orders determine the cyclic orders by inserting the incoming
+edge before the two child edges. In particular, cutting at \(0\) recovers
+the original rooted tree and its orders. Figure~\ref{fig:reroot}
+shows a cut at a different terminal.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/reroot}
+  \caption{Rerooting cuts the same cyclic order at a different terminal.
+  The cut terminal is omitted from the new linear order.}
+  \label{fig:reroot}
+\end{figure}
+
+\begin{lemma}[Clean labels survive projection and rerooting]\label{lem:reroot-clean}
+If a nonempty \(S\subseteq X\cup\{0\}\) has at most three labels in \(D\),
+the two augmented trees restricted to \(S\) have a common
+admissible cyclic order. Moreover, after retaining any terminal
+set \(F\) of size at least two and cutting both trees at any \(b\in F\cap Z\),
+each remaining label of \(F\cap Z\) is clean in the resulting
+rooted tanglegram.
+\end{lemma}
+
+\begin{proof}
+If \(S=\{0\}\), its singleton cyclic order is common. Otherwise
+\(S\cap X\) is nonempty. In the original rooted pair restricted to
+\(S\cap X\), any set of
+four labels contains at least one member of \(U\). Every such set
+induces a planar quartet by cleanliness and composition of
+restriction. The quartet criterion gives a common linear order
+on \(S\cap X\). Read it cyclically with \(0\) inserted before the
+first label if \(0\in S\). The restriction and rooting descriptions
+above show this is a common admissible cyclic order for \(S\).
+
+Now let \(A\subseteq F\setminus\{b\}\) be any quartet containing a
+remaining label of \(Z\). The terminals \(A\cup\{b\}\) contain at most
+three labels of \(D\). Their common admissible cyclic order cuts at
+\(b\) to a common linear order on \(A\), in the corresponding quartet
+of the projected and rerooted pair. This works for every such quartet.
+When \(0\in F\setminus\{b\}\), it is treated as an ordinary matching
+label in that pair.
+\end{proof}

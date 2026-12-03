@@ -1,0 +1,40 @@
+\section{Lean formalization}\label{sec:lean}
+
+The Lean development models each tree as a finite rooted binary tree with
+distinct leaf labels in \(\mathbb{N}\). A shared label identifies the endpoints
+of a matching edge. A frontier is a leaf order obtained by choosing the order
+of the children at every fork, and a layout is a pair of frontiers. Crossings
+are counted as inversions between these two orders. The restriction theorem
+\texttt{PlaneTree.restrictedFrontiers\_eq\_prune} identifies filtering a
+frontier with pruning the tree. The development proves the induced-quartet
+planarity criterion and uniqueness up to reversal for irreducible planar
+pairs.
+
+The declaration \texttt{Tanglegram.cleanLayout} proves the assertion of
+Theorem~\ref{thm:protection} with all clean labels protected simultaneously.
+The bound \(\binom d2\) in Corollary~\ref{cor:bound} follows by applying
+\texttt{crossingNumber\_le\_choose\_dirty} from \texttt{Bounds.lean} to
+that layout. The declarations
+\texttt{quadraticBound} and \texttt{boundedByBadQuartets} give the bound
+\(\binom{4k}{2}\) and the existential bound, respectively. These three
+main declarations are in \texttt{TargetProof.lean}.
+
+Several geometric arguments have direct finite representations. Common
+clades form a rooted tree with marked edge midpoints. A shortest covering
+path records the attachment positions of each bush component. The paper
+first restricts to the four representatives and the previously unprotected
+labels. Lean instead uses the four representatives to certify physical
+clades in the full trees. It reduces the protected set after the cut and
+can retain extra unprotected labels while obtaining the same three-track
+obstruction. To assemble the layout, Lean expands child blocks into a
+common linear frontier and proves
+that compatible sides of each edge give equal absolute gap indices. This
+establishes the same componentwise gap assignment as the contour argument.
+The accompanying \texttt{LEAN-CORRESPONDENCE.md} gives the declarations
+for each step.
+
+The source archive pins Lean and Mathlib to version 4.35.0. Running
+\texttt{python -B verify.py} in the extracted project builds the library and
+audits its declarations. The audited build checked 1,860 theorems and 824
+definitions. The final theorems depend only on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.

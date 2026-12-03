@@ -1,0 +1,45 @@
+% Common interior split abc|de. The two private splits are ab|cde and bc|ade.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  tree/.style={draw=black,line width=.62pt},
+  common/.style={draw=black,line width=1.15pt},
+  private/.style={draw=black!68,line width=.72pt,dash pattern=on 2.4pt off 1.65pt},
+  term/.style={font=\small,inner sep=1.5pt},
+  heading/.style={font=\small},
+  vertex/.style={circle,fill=black,inner sep=1.25pt}
+]
+  \foreach \offset/\kind/\panelname in {0/1/{$T_L|_Z$},4.18/0/{$Q$},8.36/2/{$T_R|_Z$}} {
+    \begin{scope}[xshift=\offset cm]
+      \coordinate (A) at (.13,1.04);
+      \coordinate (B) at (.02,0);
+      \coordinate (C) at (.13,-1.04);
+      \coordinate (D) at (3.05,-.86);
+      \coordinate (E) at (3.05,.86);
+      \coordinate (v) at (1.37,0);
+      \coordinate (w) at (2.37,0);
+      \draw[tree] (D) -- (w) -- (E);
+      \draw[common] (v) -- (w);
+      \ifnum\kind=1
+        \coordinate (p) at (.79,.58);
+        \draw[tree] (A) -- (p) -- (B) (v) -- (C);
+        \draw[private] (p) -- (v);
+      \else
+        \ifnum\kind=2
+          \coordinate (p) at (.79,-.58);
+          \draw[tree] (C) -- (p) -- (B) (v) -- (A);
+          \draw[private] (p) -- (v);
+        \else
+          \draw[tree] (v) -- (A) (v) -- (B) (v) -- (C);
+          \node[vertex] at (v) {};
+          \node[vertex] at (w) {};
+        \fi
+      \fi
+      \node[term,left] at (A) {$a$};
+      \node[term,left] at (B) {$b$};
+      \node[term,left] at (C) {$c$};
+      \node[term,right] at (D) {$d$};
+      \node[term,right] at (E) {$e$};
+      \node[heading] at (1.58,-1.47) {\panelname};
+    \end{scope}
+  }
+\end{tikzpicture}

@@ -1,0 +1,52 @@
+% Top-to-bottom frontiers abcd/acbd in the first two panels and
+% uabcd/uacbd in the third. The bold matching edges are b and c.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  tree/.style={draw=black,line width=.62pt},
+  match/.style={draw=black!57,line width=.52pt},
+  crossed/.style={draw=black,line width=.94pt},
+  term/.style={font=\small,fill=white,inner sep=.8pt},
+  heading/.style={font=\small}
+]
+  \foreach \offset/\kind/\panelname in {0/1/{$\mathcal K_1$},3.92/2/{$\mathcal K_2$},7.84/3/{$u$ clean}} {
+    \begin{scope}[xshift=\offset cm]
+      \foreach \rownum/\leftlabel/\rightlabel in {0/a/a,1/b/c,2/c/b,3/d/d} {
+        \coordinate (L\leftlabel) at (.88,{1.50-.44*\rownum});
+        \coordinate (R\rightlabel) at (2.37,{1.50-.44*\rownum});
+      }
+      \ifnum\kind=2
+        \draw[tree] (0,1.26) -- (La) (0,1.26) -- (.27,.86) -- (Lb)
+         (.27,.86) -- (.57,.40) -- (Lc) (.57,.40) -- (Ld);
+        \draw[tree] (3.25,.43) -- (Rd) (3.25,.43) -- (2.97,.80) -- (Rb)
+         (2.97,.80) -- (2.67,1.28) -- (Ra) (2.67,1.28) -- (Rc);
+      \else
+        \ifnum\kind=3
+          \coordinate (lroot) at (.26,.84);
+          \coordinate (rroot) at (2.99,.84);
+          \coordinate (Lu) at (.88,2.01);
+          \coordinate (Ru) at (2.37,2.01);
+          \draw[tree] (lroot) -- (0,1.33) -- (Lu) (rroot) -- (3.25,1.33) -- (Ru);
+          \draw[match] (Lu) -- (Ru);
+          \node[term] at (Lu) {$u$};
+          \node[term] at (Ru) {$u$};
+        \else
+          \coordinate (lroot) at (0,.84);
+          \coordinate (rroot) at (3.25,.84);
+        \fi
+        \draw[tree] (La) -- (.57,1.28) -- (Lb)
+         (lroot) -- (.57,1.28) (lroot) -- (.57,.40)
+         (Lc) -- (.57,.40) -- (Ld);
+        \draw[tree] (Ra) -- (2.68,1.28) -- (Rc)
+         (rroot) -- (2.68,1.28) (rroot) -- (2.68,.40)
+         (Rb) -- (2.68,.40) -- (Rd);
+      \fi
+      \draw[match] (La) -- (Ra) (Ld) -- (Rd);
+      \draw[crossed] (Lb) -- (Rb) (Lc) -- (Rc);
+      \foreach \leaflabel in {a,b,c,d} {
+        \node[term] at (L\leaflabel) {$\leaflabel$};
+        \node[term] at (R\leaflabel) {$\leaflabel$};
+      }
+      \node[heading] at (1.625,-.28) {\panelname};
+    \end{scope}
+  }
+\end{tikzpicture}

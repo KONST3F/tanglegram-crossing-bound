@@ -1,0 +1,49 @@
+% The upper curve is the common (p,q)-gap, drawn beside its support in Q.
+% With anchor u, binary trees ((p,(x,y)),((z,q),v)) and
+% ((p,x),(((y,z),q),v)) realize the lower rows. The bushes are
+% linked in a single component by the matches x, y, z.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  tree/.style={draw=black!60,line width=.68pt},
+  route/.style={-{Stealth[length=2.25mm]},draw=black,line width=.89pt},
+  vertex/.style={circle,fill=black,inner sep=1.25pt},
+  term/.style={font=\small,inner sep=2pt},
+  bush/.style={draw=black!70,line width=.55pt,rounded corners=.9pt,
+    minimum height=4.5mm,font=\small,inner xsep=1.8mm,inner ysep=.6mm},
+  frame/.style={draw=black!56,line width=.47pt,densely dashed,rounded corners=1.2pt,inner sep=1.22mm}
+]
+  \coordinate (p) at (1.10,1.73);
+  \coordinate (C) at (3.47,1.11);
+  \coordinate (D) at (6.88,1.11);
+  \coordinate (q) at (9.25,1.73);
+  \coordinate (u) at (1.10,.39);
+  \coordinate (v) at (9.25,.39);
+  \draw[tree] (p) -- (C) -- (u) (C) -- (D) (q) -- (D) -- (v);
+  \draw[route] ($(p)+(.11,.20)$) to[out=-13,in=180] ($(C)+(0,.27)$) --
+    ($(D)+(0,.27)$) to[out=0,in=-165] ($(q)+(-.11,.20)$);
+  \node[term,above] at (5.17,1.39) {\(g=(p,q)\)};
+  \node[vertex] at (C) {};
+  \node[vertex] at (D) {};
+  \node[term,below=1.15mm] at (C) {$C$};
+  \node[term,below=1.15mm] at (D) {$D$};
+  \node[term,left] at (p) {$p$};
+  \node[term,left] at (u) {$u$};
+  \node[term,right] at (q) {$q$};
+  \node[term,right] at (v) {$v$};
+  \coordinate (lx) at (4.45,-.35);
+  \coordinate (lz) at (5.90,-.35);
+  \coordinate (rx) at (4.45,-1.12);
+  \coordinate (ryz) at (5.90,-1.12);
+  \node[bush] (Lxy) at (lx) {\(x,y\)};
+  \node[bush] (Lz) at (lz) {\(z\)};
+  \node[bush] (Rx) at (rx) {\(x\)};
+  \node[bush] (Ryz) at (ryz) {\(z,y\)};
+  \node[frame,fit=(Lxy)(Lz)(Rx)(Ryz)] {};
+  \foreach \h/\side in {-.35/L,-1.12/R} {
+    \node[term] at (1.25,\h) {$\side$};
+    \node[term] at (2.02,\h) {$u\mid{}$};
+    \node[term] at (3.15,\h) {$p$};
+    \node[term] at (7.20,\h) {$q$};
+    \node[term] at (8.34,\h) {$v$};
+  }
+\end{tikzpicture}

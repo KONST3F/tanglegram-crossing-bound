@@ -1,0 +1,327 @@
+\section{Four terminals rule out an edge conflict}\label{sec:conflict}
+
+Fix a reference cyclic order at each internal vertex of \(Q\).
+A \emph{dart} is an edge with a chosen direction. Use the same
+sense of contour traversal throughout: at a vertex \(v\), come in
+through one port and leave through its cyclic successor. Since an
+internal vertex has degree at least three, an unordered corner
+picks a unique incoming and outgoing port in this rule. It thereby
+picks one dart of each of the two edges it uses. Reversing the
+local cyclic order interchanges the incoming and outgoing roles
+of these ports, and hence changes both selected darts to their
+reverses.
+
+For an edge \(e=vw\) joining internal vertices, assign its two darts
+the bits \(0\) and \(1\), using the same assignment at both ends.
+For a component \(J\) whose path uses the whole edge, let
+\(s_{v,J},s_{w,J}\in\{0,1\}\) be the bits selected by its corners
+in the reference orders. If \(x_v,x_w\) record whether those orders
+are reversed, continuation requires both ends to select the same
+dart. This is equivalent to
+\begin{equation}\label{eq:parity}
+             x_v\oplus x_w=s_{v,J}\oplus s_{w,J},
+\end{equation}
+where \(\oplus\) denotes addition modulo two. We will prove that
+the right-hand side is independent of \(J\) among the components
+that require an equation on this edge.
+
+\begin{lemma}[A corner gives a pendant witness]\label{lem:pendant-witness}
+Let a component path use the whole edge \(e=vw\). At \(v\) suppose
+its corner uses \(e\) and a port \(p\). Let \(q\) be the other
+port adjacent to \(e\) in the cyclic order at \(v\).
+Choose one terminal in \(p\), one in \(q\), and two terminals in
+distinct ports at \(w\) other than \(e\). Let \(R_4\) consist of
+these four terminals. Restrict the full augmented trees to
+\(D\cup R_4\), protecting exactly \(R_4\), and keep the trees
+unrooted. The image of the component contains a bush attaching
+to the pendant edge of the terminal in \(p\).
+\end{lemma}
+
+\begin{proof}
+If the component path continues from \(v\) into \(p\), then
+some marked attachment position lies in that direction, beyond
+\(v\). In fact each edge of the minimal connecting path has marks
+on both sides. Choose a bush giving such a mark and work in the
+physical tree containing it. In the unsuppressed span of \(R_4\),
+the pendant route of the chosen terminal in \(p\) includes the
+entire raw path for the common edge leaving \(v\) through \(p\).
+The first branch vertex of this pendant route is inside the
+expansion of \(v\), because the three occupied directions at
+\(v\) are \(p,q,e\).
+
+If the attachment is on the raw path for that common edge, it
+already lies on the retained pendant route. Otherwise the attachment
+is on its \(p\)-side in the old protected span. Cutting in the
+common edge separates this side from \(v\). This side contains just
+one retained protected terminal. On it the span of \(R_4\)
+is a single path from that terminal towards the cut. The path from
+the old attachment towards the cut meets this retained path by
+the time it reaches the cut. Its first point on the retained span
+therefore lies on the pendant route. In either case
+Lemma~\ref{lem:projection} gives the required pendant attachment
+in the restricted tree.
+
+Otherwise \(v\) is an endpoint of the component path. It is
+itself marked by an attachment at a private edge in the local
+expansion of \(v\). Let \(f\) be that private edge in whichever
+tree contains the bush. Its split of the ports separates \(e\)
+from \(p\), because the chosen corner is admissible. It cannot
+also separate \(e\) from \(q\). If it did, both neighbors of \(e\)
+in the cyclic order would be outside the block of ports on the
+side containing \(e\). That block is a cyclic interval, so it
+would consist only of \(e\). In the reduced local binary expansion
+only the pendant edge at \(e\) separates that singleton from the
+rest, whereas \(f\) is internal. Thus \(q\) is on the side
+containing \(e\).
+
+The two retained terminals at \(w\) are in the direction \(e\)
+as seen from \(v\). On \(R_4\), the split of \(f\) therefore
+separates the chosen terminal in \(p\) from the other three.
+Every edge of the raw path represented by \(f\) has this
+restriction of its split. Hence the whole raw path, including
+the attachment vertex, lies in the span of \(R_4\) and maps to
+the pendant edge of that terminal when the span is compressed.
+Apply Lemma~\ref{lem:projection} to the bush attached there.
+In both cases its image remains connected to the other images of
+its component, since every edge of the old bush graph has its
+label in \(D\) and survives the restriction.
+\end{proof}
+
+\begin{proposition}[Consistency on each edge]\label{prop:no-conflict}
+All components that impose \eqref{eq:parity} on the same edge
+give the same right-hand side.
+\end{proposition}
+
+\begin{proof}
+Suppose \(J\) and \(K\) give opposite right-hand sides on \(e=vw\),
+as in Figure~\ref{fig:conflict}.
+Their side choices agree at exactly one end. Name that end \(v\).
+At \(v\) name the other port of their shared corner \(a\), and
+the other neighbor of \(e\) in the cyclic order \(b\). At \(w\)
+name the other ports of the corners for \(J,K\) by \(c,d\),
+respectively. These are distinct ports at \(w\). Choose one
+terminal from each of the four ports, denoting the terminals by
+the same letters.
+The terminals are distinct since the four directions are
+disjoint leaf regions of the common-split tree.
+
+\emph{Restrict the full trees.}
+Set \(R_4=\{a,b,c,d\}\) and \(F=D\cup R_4\).
+Retain \(F\) and delete all terminals of \(Z\setminus R_4\).
+The protected terminals are \(R_4\) and we have not cut at a
+root. The protected quartet is \(ab\mid cd\) on each side:
+its two branch vertices lie in the expansions of \(v,w\),
+and their connecting path contains the old common edge \(e\).
+
+Lemma~\ref{lem:pendant-witness} at \(v\) gives a bush on the
+\(a\)-pendant edge in each of the images of \(J,K\). Apply that
+lemma at \(w\) with \(p=c,\ q=d\) for \(J\), and with \(p=d,\ q=c\)
+for \(K\). Their images contain bushes on the \(c\)- and
+\(d\)-pendant edges, respectively. All four witnesses are linked
+to their respective component images.
+
+\emph{Change the protected set.}
+Keep \(F\) unchanged, including the matching label \(a\), and
+protect \(R_3=\{b,c,d\}\). The raw span of \(R_3\) is obtained from
+the raw span of \(R_4\) by removing just the \(a\)-pendant route
+up to but excluding its junction with the other routes. This describes the
+change in the span only. No terminal has been deleted in this step.
+In each physical tree the old \(a\)-route, the leaf \(a\) and
+the bushes attached along that route now belong to one bush
+relative to \(R_3\). It attaches at the old junction of the
+\(a\)- and \(b\)-routes. That junction still has three incident
+edges in the retained full tree. It has degree two on the new
+protected span and is suppressed into the \(b\)-pendant edge
+when that span is compressed.
+The matching edge labeled \(a\) links these two new bushes across
+the two trees. The two \(a\)-witnesses for \(J,K\) may have been
+on the same side or on opposite sides. In either case both images
+now belong to the component containing the matching edge \(a\).
+That component has an attachment on the \(b\)-pendant edge. The
+\(c\)- and \(d\)-pendant routes from the other old branch vertex
+remain in the raw protected span of \(R_3\), with their attachments
+still on the corresponding pendant edges. Applying
+Lemma~\ref{lem:projection} to the nested protected spans shows
+that these witnesses remain linked to the merged component.
+
+\emph{Cut at \(b\).}
+Root the pair on \(F\) at \(b\), leaving matching labels
+\(F\setminus\{b\}\). Restoring \(b\) as the auxiliary root
+terminal of the new rooted pair recovers the same augmented
+trees, with the same bushes and raw attachment points off the
+protected tripod. For any quartet \(A\) among those labels
+that contains \(c\) or \(d\), the set \(A\cup\{b\}\) contains
+at most three labels in \(D\): both \(b\) and at least one of
+\(c,d\) belong to the original \(Z\). By
+Lemma~\ref{lem:reroot-clean}, its common cyclic order yields
+a common rooted order on \(A\) after cutting at \(b\).
+This proves that \(c,d\) are clean. The argument includes every
+role of the old root terminal \(0\). It was deleted if outside
+\(R_4\). If it survives, it is cut if \(0=b\), becomes an ordinary
+unprotected matching label if \(0=a\), or is one of the clean
+protected labels if \(0\in\{c,d\}\).
+Corollary~\ref{cor:three-branches}
+for those two protected labels excludes a component meeting all
+three pendant edges of the protected tripod. This is the component
+just produced, proving consistency.
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/conflict}
+  \caption{The curves schematize two incompatible requests. They agree
+  at \(v\) and differ at \(w\). Retaining \(a\) as a matching label joins
+  the two components through \(P_a^L,P_a^R\), the two bushes
+  containing \(a\). The joined component meets the
+  three pendant routes at \(b,c,d\). Cutting at \(b\) comes after
+  this change of protection.}
+  \label{fig:conflict}
+\end{figure}
+
+\begin{remark}[Why \(a\) is retained]\label{rem:demotion}
+Take \(L=((a,x),(c,(d,y)))\) and \(R=((a,y),((c,x),d))\),
+with auxiliary terminal \(b\). With \(a,b,c,d\) protected,
+the component for \(x\) attaches on the \(a\)- and \(c\)-routes,
+and that for \(y\) on the \(d\)- and \(a\)-routes. If \(a\)
+is deleted, \((x,c,d,y)\) is a common rooted order. If \(a\) is
+retained and loses protection, its matching edge instead joins the
+two components, which then meet the three protected branches.
+The restrictions to \(\{a,c,x,y\}\) and \(\{a,d,x,y\}\) are both
+of type \(\mathcal K_1\) (in each, the two balanced trees have
+different cherries). Thus \(c,d\) are not clean in this example.
+It illustrates the difference between deletion and demotion outside
+the hypotheses of Proposition~\ref{prop:no-conflict}.
+\end{remark}
+
+\section{Assembly of the full layout}\label{sec:assembly}
+
+Root \(Q\) at any internal vertex and set its orientation
+arbitrarily. For each other internal vertex assign
+its orientation by its edge equation if that edge has one, and
+arbitrarily otherwise. We need orientation bits only at internal
+vertices. There is at most one equation per edge by
+Proposition~\ref{prop:no-conflict}, and the unique predecessor of
+each vertex ensures that these choices satisfy every equation.
+By expanding the vertices of \(Q\) with their oriented local
+rotations, obtain protected embeddings with the same cyclic
+terminal order in the two trees.
+
+\begin{lemma}[A routed component lies in one gap]\label{lem:route-gap}
+In the order just constructed, every component of the original
+bush graph has a cyclic gap that is available to every bush in
+that component, on its own side of the tanglegram.
+\end{lemma}
+
+\begin{proof}
+In the chosen embedding, let \(\rho_v(u)\) be the neighbor
+after \(u\) in the cyclic order at \(v\). At a leaf \(v\), put
+\(\rho_v(u)=u\) for its only neighbor. The contour successor of
+the dart \((u,v)\) is
+\[
+                         (v,\rho_v(u)).
+\]
+This rule is a permutation of the darts. Its inverse is obtained
+using cyclic predecessors. For a single edge it is one two-dart
+cycle. Adding a leaf at \(v\) inserts the outgoing and returning
+darts of its edge between one arrival at \(v\) and its next departure
+in the old cycle. By removing leaves one at a time this proves
+that the contour is one cycle for any finite plane tree with an
+edge. Between two consecutive leaf visits it follows the simple
+tree path between those leaves: at an internal vertex it cannot
+immediately reverse an edge, and a nonbacktracking walk in a tree
+cannot revisit a vertex. That part of the contour specifies the
+cyclic gap between its two leaves.
+
+Now let \(H_J\) be the path or point in
+Proposition~\ref{prop:marked-path}. If \(H_J\) is nontrivial,
+use its selected corner at every internal vertex of \(Q\) that
+it meets. At a vertex in the interior of \(H_J\), the corner's
+ordered pair specifies one incoming and one outgoing path dart.
+On a complete edge, \eqref{eq:parity} identifies the dart chosen
+at one end with the one chosen at the other. On a half-edge
+ending at a midpoint, take the indicated part of the dart
+chosen by the sole corner at its vertex end. If \(H_J\) ends at
+an internal vertex of \(Q\), include the turn there through the
+other port of the chosen corner. It is the turn required by a
+private attachment at that endpoint. These transitions glue to
+one directed fragment of the contour. If the nontrivial path
+contains no complete edge of \(Q\), it consists of one or two
+half-edges incident to a single vertex of \(Q\). The selected
+corner there determines their directions.
+
+If \(H_J\) is a single midpoint, select either dart through the
+midpoint. If \(H_J\) is a single vertex of \(Q\), select the
+ordered transition of a corner satisfying
+Lemma~\ref{lem:local-corner}. In all cases the fragment has no
+leaf visit in its interior, including at the extra turns at
+marked vertex endpoints. Extend it forward by successors and
+backward by predecessors to the first leaf visit in each
+direction. Since the successor rule is a single cycle, these
+visits exist. They are consecutive, and their circle interval
+in the terminal order contains exactly one gap.
+
+In either protected expansion of \(Q\), replace each contour
+turn at an internal vertex by the boundary passage through its
+local binary tree from the incoming port to the outgoing port.
+The two ports are consecutive in the oriented cyclic order of
+the local expansion. There is no intervening port visit, so
+this passage follows the unique tree path between those ports.
+After gluing the port edges the passages concatenate with the
+same directed common edges as before. Hence the endpoints are
+the same consecutive protected terminals in both full protected
+embeddings. Every marked private edge separates the two ports
+of its selected corner and lies on the corresponding local
+path. Every marked common edge is met at its midpoint, possibly
+as a fragment endpoint. Thus the same gap traverses an allowed
+side of the attachment edge of every bush of \(J\), including
+attachments represented by only a point.
+Figure~\ref{fig:assembly} gives an example of a shared gap and the
+two orders it permits.
+\end{proof}
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/assembly}
+  \caption{Compatible corners extend to a boundary gap \(g=(p,q)\).
+  The label \(u\) is the auxiliary root terminal. The bars in the
+  lower rows mark the cuts just after \(u\), so both linear orders
+  start at \(p\). The underlying
+  tanglegram is planar, but the displayed orders invert \(y,z\).
+  They illustrate the gap lemma for the chosen protected subset
+  \(\{p,q,v\}\): inserting the bushes in \(g\) on both sides
+  preserves every comparison with those three labels.}
+  \label{fig:assembly}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:protection}]
+Take \(U=X\setminus W(T)\). If \(U\) is empty, every layout satisfies
+the claim. If \(U\) is a singleton, place its leaf first on both
+sides by choosing the child leading to it first at each ancestor
+on the root-to-leaf path. It then crosses no matching edge.
+For \(|U|\geq2\) the construction above applies, even when \(Q\)
+is a tripod with no whole-edge request. If \(D=\varnothing\)
+there are no bushes to insert. Otherwise, in either tree keep
+the prescribed embedding at the branching vertices of the
+raw protected span. At a bush attachment the raw span has
+degree two: the two span edges already fix its position along
+the span, and the third branch carries its bush. The two local
+cyclic orders place that branch on the two different sides of
+the span. Choose the side specified by the component's gap.
+This changes no protected rotation because the restriction to
+the two span edges has only one cyclic order. Distinct bushes
+on the same side of the tanglegram attach at distinct actual
+vertices, even when suppression maps them to the same edge.
+All these choices of local cyclic order are therefore independent
+and specify a plane embedding of the entire augmented tree.
+Several bushes inserted in the same gap may occur in different
+internal orders in the two trees.
+
+Cut the augmented orders at \(0\). The protected labels have the
+same linear order. Each label outside \(U\) occupies the same gap
+relative to this order in both trees, since its two bushes are
+joined by a matching edge in their common component. Thus every
+pair involving a label of \(U\) has the same relative order in the
+two trees. The resulting original tanglegram layout has no crossing
+with a clean label.
+\end{proof}

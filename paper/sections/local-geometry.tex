@@ -1,0 +1,420 @@
+\section{Local geometry of the protected trees}\label{sec:local}
+
+\subsection{Bushes and their available gaps}
+
+Fix a nonempty set $U$ of protected labels. For a vertex $w$ of a rooted
+tree, its \emph{descendant subtree} consists of $w$ and all its descendants.
+A \emph{bush} is such a subtree that contains no protected leaf and is
+maximal by inclusion among descendant subtrees with this property. Every
+unprotected leaf lies in a unique bush: follow its ancestors up to the
+highest one with no protected descendant. The root of a bush has a parent
+$p$, since the root of the full tree has protected descendants. The other
+child of $p$ has at least one protected descendant by maximality. We call
+$p$ the \emph{attachment vertex} and the set of protected descendants of
+that other child the \emph{attachment cluster}. This set is a cluster of
+the tree restricted to $U$. Following the retained child through any
+suppressed unary vertices preserves its set of retained leaves.
+
+For a fixed admissible order of $U$, number the linear gaps by the number
+of protected labels preceding them. The attachment cluster is a nonempty
+interval, so its two ends give distinct gaps. The choice at $p$ places the
+bush in one of these two gaps. At every such parent just one child is a
+bush, and flipping the children there leaves the protected order fixed.
+Thus these choices can be made simultaneously for all bushes.
+
+The \emph{bush graph} has the left and right bushes as vertex classes and
+one edge for each unprotected label, joining the two bushes containing it.
+Parallel edges are possible.
+Fix a common order of the protected labels. A gap determines the relative
+order of an unprotected label and every protected label. Two distinct gaps
+give opposite comparisons with any protected label between them. Hence a
+layout extending the fixed protected order protects all of $U$ precisely
+when each edge joins bushes assigned the same gap. This is equivalent to
+choosing a gap allowed by every bush of each component.
+
+In each full augmented tree put $Z=U\cup\{0\}$ and let $S_Z$ be the
+unsuppressed span of $Z$. It is the union of the paths from $0$ to the
+protected leaves. Its leaves are exactly $Z$. The connected components
+outside the vertices of $S_Z$ are exactly the rooted bushes, with one
+attaching edge each. Indeed, the child of an attachment vertex that leads
+to a bush is off the span, and each off-span component begins with such a
+child. The attachment vertex has degree two in $S_Z$, with one direction
+toward $0$ and one toward its protected descendants. After suppression it
+corresponds to an interior point of an edge of the compressed protected tree.
+The side of the resulting split away from $0$ is the attachment cluster.
+
+In an admissible cyclic order of $Z$, both sides of any edge split are
+cyclic intervals. A traversal along a side of the edge belongs to one of
+the two gaps at their boundaries, since each traversal separates a visit
+to one side of the split from a visit to the other. The two placements of
+the bush at its degree-two span vertex realize those two gaps. Cutting
+at $0$ gives precisely the two linear gaps at the ends of the attachment
+cluster. The cyclic gaps immediately before and after $0$ become the last
+and first linear gaps, respectively.
+
+\subsection{The irreducible case}
+
+The uniqueness fact below for three or more labels is due to
+Ralaivaosaona, Ravelomanana and Wagner
+\cite[Proposition~5]{RalaivaosaonaRavelomananaWagner}. It also follows
+from Liu's description of planar layouts by paired flips
+\cite[Section~3]{Liu}. We give a direct argument using pairwise
+order comparisons.
+
+\begin{lemma}\label{lem:unique-order}
+Suppose a pair of rooted binary trees on the same set of at least two labels
+admits a common leaf order and shares no proper cluster of size at least two.
+Then its common order is unique up to reversal.
+\end{lemma}
+
+\begin{proof}
+Form a bipartite graph on the internal vertices of the two trees. Each pair
+of distinct labels gives an edge joining its two lowest common ancestors. Fix
+a reference child order at each vertex and write one bit for whether it is
+reversed. The order of a pair of labels on either side depends only on the
+bit of its lowest common ancestor, relative to the reference. Requiring that
+the two orders agree on the pair prescribes the exclusive-or of the bits at
+the two endpoints of its edge.
+
+Consider a component $K$ of this graph, and form a graph on the labels using
+the pairs corresponding to edges of $K$. Its nonsingleton components are
+exactly the leaf sets below the maximal left-tree vertices in $K$, where
+maximality means that the vertex has no strict ancestor in $K$. All pairs supplied
+by such a vertex join its two child clusters and form a connected complete
+bipartite graph on its leaf set. All pairs supplied by vertices below it stay
+inside that leaf set. Distinct maximal vertices have disjoint leaf sets. The
+same description holds on the right, so every nonsingleton component is a
+common cluster. There is at least one such component. By hypothesis its
+cluster is the full label set, so $K$ contains both roots. This holds for
+every $K$, and therefore the bipartite graph is connected. Since a common
+order exists, the equations have a solution. In a connected graph any two
+solutions differ by a constant bit, and reversing all bits reverses the
+order. This proves uniqueness up to reversal.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:anchored-depth}
+Fix a clean label $z$. For $x\ne z$, let $d(x)=(d_L(x),d_R(x))$, where
+$d_L(x)$ and $d_R(x)$ are the depths of $\lca(z,x)$ in the two trees,
+increasing away from the root. Let $x_1,\ldots,x_m$ be a sequence of labels
+different from $z$ such that each consecutive triple consists of distinct
+labels. Suppose each step from $d(x_i)$ to $d(x_{i+1})$ changes exactly one
+coordinate and the changed coordinates alternate. Then all step differences
+\[
+\Delta_i=\bigl(d_L(x_{i+1})+d_R(x_{i+1})\bigr)
+          -\bigl(d_L(x_i)+d_R(x_i)\bigr),\qquad 1\leq i<m,
+\]
+have the same sign.
+\end{lemma}
+
+\begin{proof}
+Consider three consecutive labels $x,y,w$. Their quartet with $z$ has a
+common order because $z$ is clean. Equal depths in one coordinate give the
+same vertex on that tree's root-to-$z$ path. The corresponding two labels
+lie in its child subtree off the path and are on the same side of $z$ in the
+common order. The first step has a fixed coordinate for $x,y$, and the second
+has a fixed coordinate for $y,w$. Hence all three labels are on one side of
+$z$ in the common order.
+
+For two labels on one side of $z$ with different depths in a tree, the
+deeper label lies between the shallower label and $z$. At the shallower
+lowest common ancestor, the deeper label and $z$ are in the same child
+interval, while the shallower label is in the other child. For $x,w$ the
+depth comparison in the first changed coordinate is the first step, since
+the second step fixes that coordinate. The comparison in the other coordinate
+is the second step. Their signs cannot disagree, since otherwise the deeper
+label would be different in the two trees and the orders of $x,w$ would be
+opposite. Each $\Delta_i$ is the signed change of its one changed coordinate.
+Thus successive differences have equal signs, and the conclusion follows.
+\end{proof}
+
+\begin{lemma}\label{lem:irreducible-protection}
+Let $U$ be a nonempty set of clean labels. If the rooted trees induced by $U$
+have no common proper cluster of size at least two, then for any common order
+of $U$, every bush component has a gap allowed at all its bushes.
+\end{lemma}
+
+\begin{proof}
+When $|U|=1$, all bushes have the same two available gaps. Suppose $|U|\ge 2$
+and fix a common order of $U$. Assume that a component has no common gap. We
+first find a simple path whose available-gap pairs already have empty
+intersection. For this purpose use the underlying simple graph and choose
+one matching label for each edge of the path. If two pairs are disjoint,
+take a simple path joining their
+vertices. Otherwise, pairwise intersecting two-element sets with empty total
+intersection must have exactly the three types $\{p,q\}$, $\{q,r\}$ and
+$\{r,p\}$. Indeed, fixing two distinct pairs determines the only pair that
+can meet both without containing their common element. Contract each
+maximal connected set of vertices of the same type and discard loops.
+The resulting connected graph
+contains a two-edge path through all three types. If no vertex had neighbors
+of two different types, a walk could only alternate between the two types of
+its first edge. The two-edge path lifts to a simple path through the
+original vertices by joining the entry and exit vertices by a simple
+path within its middle contracted component. This middle component
+is disjoint from both outer components, so the lifted path has no
+repeated vertex.
+
+Choose a shortest simple path with empty intersection. A single vertex
+has two available gaps. Suppose the path has one or two edges. Retain
+all of $U$ and one label for each edge on the path. Since there are at
+most two labels outside $U$, every quartet of the restricted tanglegram
+is planar, so the tanglegram itself is planar by the tanglegram Kuratowski
+theorem. Each bush traversed by an edge of the path still meets the
+restricted label set, and its attachment parent retains descendants in
+both children. Each involved bush thus has the same attachment cluster
+after restriction. By Lemma~\ref{lem:unique-order}, a common order of
+the restricted tanglegram, reversed on both sides if necessary, extends
+the fixed order of $U$. Its gaps along the path would have a nonempty
+intersection.
+
+Let the shortest obstructing path have vertices $v_0,\ldots,v_m$, so $m\geq3$.
+Choose a gap $g_0$ common to $v_1,\ldots,v_m$ and a gap $g_m$ common to
+$v_0,\ldots,v_{m-1}$, using minimality. These gaps are distinct since a
+gap common to both subpaths would serve the whole path. Every interior bush
+has exactly the pair $\{g_0,g_m\}$ as its allowed gaps, so all have the same
+attachment cluster $B$, the protected labels between the two gaps. There
+are interior bushes on both sides. The cluster $B$ is common to the
+protected trees, and so is a singleton or all of $U$. Neither endpoint has
+cluster $B$. For example, $g_0$ is unavailable at $v_0$, whereas every bush
+with cluster $B$ permits $g_0$.
+
+Choose $z\in B$. Write $x_1,\ldots,x_m$ for the matching labels of the
+consecutive edges of the path. They are distinct since each label specifies
+just one edge and the path is simple. For $0<i<m$, let $s_i$ be the depth
+of the attachment vertex of $v_i$ on its side. That vertex is the lowest
+common ancestor of $z$ and every leaf in the bush. At $v_0$ let $s_0$ be the
+depth of the lowest common ancestor of $z$ and $x_1$ on that side. Define
+$s_m$ using $v_m$ and $x_m$. The two coordinates of $d(x_i)$ are therefore
+$s_{i-1}$ and $s_i$, ordered according to which vertex is on the left.
+Distinct interior bushes on the same side have distinct attachment
+vertices on the root-to-$z$ path, and hence distinct depths.
+
+If $B=\{z\}$, on each side let $b_z$ be the deepest ancestor of $z$ with
+protected descendants in both children. An attachment with cluster $\{z\}$
+is strictly below $b_z$: at $b_z$ both children contain protected leaves,
+and above it the child toward $z$ contains at least two. If the lowest
+common ancestor of an endpoint label and $z$ were below $b_z$, its off-path
+child would be the endpoint bush and its child toward $z$ would contain
+just $z$ among the protected labels. This would give that bush cluster
+$\{z\}$. Thus the endpoint depths are at most the depths of the corresponding
+$b_z$, strictly less than the interior depths on their sides.
+
+If $B=U$, an interior attachment is strictly above the lowest common
+ancestor of $U$, since its child toward $z$ contains all of $U$. If the
+lowest common ancestor of an endpoint label and $z$ were also strictly
+above that ancestor of $U$, its off-path child would be the endpoint bush
+and it would have cluster $U$. Hence the endpoint depths are at least the
+depths of the corresponding lowest common ancestors of $U$, strictly
+greater than the interior depths on their sides.
+
+The step from $d(x_i)$ to $d(x_{i+1})$ fixes the coordinate at $v_i$ and
+changes the other coordinate by $s_{i+1}-s_{i-1}$. These changes alternate
+between the two axes. They are nonzero by distinctness of the interior
+depths on each side and the strict inequalities at the endpoints. Equal
+endpoint depths on the same side are permitted. In this case $m$ is
+even and at least four, and the step comparisons are still only between
+stations two positions apart. The first and last
+changes, $s_2-s_0$ and $s_m-s_{m-2}$, have opposite signs in either case.
+This contradicts Lemma~\ref{lem:anchored-depth}.
+\end{proof}
+
+\begin{corollary}\label{cor:three-branches}
+Suppose three protected terminals are retained in the unrooted model, and
+rooting at one of them leaves the other two clean. No component of the
+projected bush graph meets all three pendant edges of the protected tree.
+\end{corollary}
+
+\begin{proof}
+The two non-root labels induce a common order unique up to reversal and have
+no proper nonsingleton cluster. Apply Lemma~\ref{lem:irreducible-protection}.
+Each cyclic gap between successive terminals is allowed on the two pendant
+edges of those terminals. No gap is allowed on all three pendant edges.
+\end{proof}
+
+\subsection{Common splits and local corners}
+
+Return to the unrooted model on the full label set with the extra
+root terminal $0$, and put $Z=U\cup\{0\}$ and $D=X\setminus U$.
+We may take $|Z|\ge 3$, since a single protected label can be placed
+first in both original rooted trees. Lemma~\ref{lem:reroot-clean}
+gives a common cyclic order of the two trees restricted to $Z$.
+A \emph{split} of a tree edge is the bipartition of its leaf labels
+obtained by deleting the edge. In each protected tree contract
+every edge whose split is absent from the other protected tree.
+All pendant splits are common, so only internal edges are contracted.
+A connected contracted subtree with $r$ trivalent vertices has
+$3r-2(r-1)=r+2$ outgoing edges. The contracted trees therefore have
+no degree-two vertices and have precisely the leaves in $Z$.
+They are the same labeled tree $Q$. To see this, orient the edges
+away from a common terminal and associate to each remaining edge
+the set of leaf labels below it. These sets are precisely the clusters
+corresponding to common splits, and an edge's parent is determined
+by the minimal strict superset of its cluster, if one exists.
+Figure~\ref{fig:split-tree} illustrates the two contractions.
+
+For an internal vertex $v$ of $Q$, call its incident edges its \emph{ports}.
+Each port represents the nonempty set of labels in its direction from $v$.
+The preimage of $v$ in each protected tree is connected. Keep that subtree
+and cap every edge leaving it with a leaf labeled by its port. This gives a
+local binary expansion, with one terminal for every port. Equivalently,
+choose a representative label in each port and restrict the protected tree to
+these representatives. The expansions have no common nontrivial split of
+their ports. Any such split would give a common split on $Z$ by taking the
+union of the represented label sets, so its edge would have survived the
+contraction. The global common cyclic order restricts to a common order of
+the ports, which we take as the reference order at that vertex. By rooting
+at one port and using Lemma~\ref{lem:unique-order}, this order is unique up
+to reversal. A common proper nonsingleton cluster after rooting would give
+a nontrivial port split, since its complement contains both the root port
+and at least one other port.
+
+The reversal choices at distinct vertices of $Q$ can be made independently.
+Give $Q$ the chosen cyclic order at each vertex and replace each vertex with
+its expansion in a corresponding embedding. The contour of the expansion
+visits its ports in the prescribed order, so the resulting cyclic order of
+the labels is the same in both protected trees. For the use of common clades
+and irreducible pairs to organize planar layouts, see \cite[Section~3]{Liu}.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/split-tree}
+  \caption{Contracting the dashed private edge in either protected tree
+  gives the common-split tree \(Q\). The bold edge represents the common
+  split \(abc\mid de\).}
+  \label{fig:split-tree}
+\end{figure}
+
+Represent each bush attachment by a marked position in $Q$. An attachment on
+a common edge marks its midpoint. An attachment on a contracted edge marks
+the vertex of its expansion and retains the split of the ports made by its
+edge. We call an edge internal to an expansion a \emph{private edge}. A
+\emph{corner} of $v$ is an unordered pair of consecutive ports in its cyclic
+order. These pairs are independent of reversal. For any compatible embedding,
+the contour segment through a corner meets a private edge exactly when the
+two ports are on opposite sides of its split. Indeed, the segment between
+consecutive ports in the expansion follows the unique path between them. The
+corner meets a port edge exactly when that port belongs to the corner.
+
+\begin{lemma}\label{lem:projection}
+Let $E$ be the full terminal set of an unrooted pair, and let $S\subseteq E$
+be the currently protected terminals. Choose $Y\subseteq S$ with $|Y|\geq2$
+and restrict both trees to a set $F\subseteq E$ containing $(E\setminus S)\cup Y$.
+Protect exactly $Y$ in this restriction. Each old bush is contained in one
+new bush, and each old bush component maps into one new component. In the
+unsuppressed span of $Y$, the projected bush attaches at the first vertex
+reached from the old bush. The corresponding attachment in the compressed
+protected tree lies in the interior of the edge containing that vertex.
+\end{lemma}
+
+\begin{proof}
+Work in one full tree. The unsuppressed span $S_Y$ is contained in the
+old span $S_S$ and in the unsuppressed span $S_F$ of all retained terminals.
+An old bush is off $S_Y$. The component off $S_Y$ containing it connects
+to $S_Y$ by a unique attaching edge, since two such edges would give a
+cycle. Write $q$ for its vertex on $S_Y$. The path from any leaf of the
+old bush to any member of $Y$ meets $S_Y$ first at $q$. All those leaves
+and the members of $Y$ are retained, so the bush and the path from the
+bush to $q$ are in $S_F$. If the old attachment vertex is already on
+$S_Y$, it is itself $q$.
+
+The leaves of $S_Y$ are full-tree terminals, and a branch vertex of $S_Y$
+already uses all three of its full-tree edges. Thus $q$ has degree two in
+$S_Y$. It retains a third direction in $S_F$, toward the leaves of the old
+bush. Suppressing degree-two vertices of $S_F$ therefore preserves $q$ as
+the attachment vertex of the new bush containing the old one. Suppressing
+the degree-two vertices of the protected span alone puts $q$ in the
+interior of the corresponding protected edge. Every matching label of an
+old bush edge is retained and still joins the two images of its bushes.
+Applying this to a path in the old bush graph preserves its connectivity
+in the new graph.
+\end{proof}
+
+\begin{lemma}\label{lem:local-corner}
+Fix an internal vertex $v$ of $Q$ and a bush component $J$. There is a corner
+at $v$ satisfying both of the following requirements for the attachments of
+$J$.
+\begin{enumerate}
+\item For each attachment marked in the direction of a port $e$, including the midpoint of $e$, the corner contains $e$.
+\item For each attachment marked at $v$, the corner has ports on opposite sides of the corresponding private split.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $Y$ consist of one representative terminal in each port at $v$, and
+retain $Y\cup D$. On either side, consider the preimage of $v$ under the
+contraction to $Q$, with the degree-two vertices of its private edges restored
+as in $S_Z$. Every edge of this preimage has port directions on both of its
+sides, since each side contains original protected terminals and the
+preimage contains none. Consequently $S_Y$ contains the whole preimage.
+Beyond it, $S_Y$ consists of one path in each port direction, ending at the
+chosen representative. Suppressing degree-two vertices gives precisely the
+local binary expansion with those representatives as its terminal labels.
+
+If an attachment is marked at $v$, its attachment vertex lies on a private
+edge of the preimage and is already on $S_Y$. Lemma~\ref{lem:projection}
+preserves its private split of ports. If the mark is in a port direction,
+the old attachment vertex is beyond the preimage in the corresponding
+branch. Its path to the representative in that same branch meets $S_Y$
+along the representative's path, before reaching the preimage. Thus its
+projected attachment lies on the pendant edge for that port. This includes
+marks at the midpoint of the common edge leaving $v$ through the port.
+
+Root the projected pair at any selected terminal. The other selected
+terminals are clean by Lemma~\ref{lem:reroot-clean}. Their protected trees
+have no common proper nonsingleton cluster, because the expansions have no
+common nontrivial split. Lemma~\ref{lem:irreducible-protection} supplies a
+common gap for the new component containing the projected bushes of $J$.
+The common cyclic order used there agrees with the reference cyclic order
+up to reversal, by the local uniqueness of order. They therefore have the
+same unordered corners. The common gap gives a corner of the reference
+order that meets every required pendant edge and separates the ports across
+each required private split.
+\end{proof}
+
+\subsection{The path marked by a component}
+
+\begin{proposition}\label{prop:marked-path}
+Subdivide $Q$ at its edge midpoints. For any bush component $J$, the minimal
+subtree $H_J$ containing all of its marked positions is a point or a path. If
+$H_J$ is nontrivial, its corners are uniquely forced at all internal vertices
+of $Q$ that it meets. Each whole edge $vw$ of $Q$ in $H_J$ with forced
+corners at both ends prescribes one equation $x_v\oplus x_w=c$ on the
+reversal choices at $v$ and $w$.
+\end{proposition}
+
+\begin{proof}
+Every leaf of $H_J$ is marked, since an unmarked leaf could be removed.
+At an internal vertex $v$ of $Q$, each direction that $H_J$ occupies contains
+a mark: otherwise that branch of $H_J$ could be removed. This includes a
+direction whose nearest mark is the midpoint of its incident edge. By
+Lemma~\ref{lem:local-corner} all occupied directions at $v$ belong to a
+single corner, so at most two occur. Each midpoint has degree at most two
+in $H_J$, and no leaf of $Q$ is marked. Thus the finite tree $H_J$ is a
+point or a path.
+
+At an internal vertex of the path that is a vertex of $Q$, the two occupied
+ports specify the corner: in a cyclic order of at least three ports, a
+given pair occurs as an unordered corner at most once. At an endpoint
+that is an internal vertex $v$ of $Q$, a mark comes from a private edge
+of an expansion at $v$. Write $e$ for the one direction of the path. By
+Lemma~\ref{lem:local-corner}, the corner must be one of the two incident to
+$e$, and it must separate the port split of this private edge. The split
+parts are cyclic intervals. Each part contains at least two ports, one in
+each of the two other branches at that endpoint of the private edge. If
+both corners incident to $e$ separated the split, both cyclic neighbours
+of $e$ would be outside the interval containing $e$, making it a singleton.
+Thus at most one of the two corners at $e$ can satisfy this private split,
+and Lemma~\ref{lem:local-corner} guarantees a corner satisfying all constraints.
+An endpoint at a midpoint prescribes neither side of its edge. If $H_J$ is
+a point at a vertex, use a corner supplied by Lemma~\ref{lem:local-corner}.
+For a point at a midpoint, either side is locally available.
+
+For a whole edge with forced corners at both ends, those corners must lie on
+the same side of the edge in the contour of $Q$. Label its two sides in the
+reference embedding by $0$ and $1$, using the same label for a side at both
+ends. Reversing the order at an end toggles the chosen side there. Thus $c$ is the exclusive-or
+of the two chosen reference sides, and equality of the final sides amounts
+to the asserted equation. For a half-edge ending at a midpoint, the side at
+its vertex determines the continuation to the midpoint without an equation.
+\end{proof}
